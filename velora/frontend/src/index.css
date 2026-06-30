@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-midnight-900 font-body antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d2ec;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b2a6d9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid #ff5470;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .container-px {
+    @apply px-4 sm:px-6 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-coral px-6 py-3 font-semibold text-white shadow-glow transition-all hover:bg-coral-dark hover:shadow-[0_0_55px_rgba(255,84,112,0.5)] active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-midnight-500 px-6 py-3 font-semibold text-midnight-500 transition-all hover:bg-midnight-500 hover:text-white active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-medium text-midnight-500 transition-all hover:bg-midnight-50 active:scale-95;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-black/5 bg-white shadow-card;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-midnight-100 bg-white px-4 py-3 text-midnight-900 placeholder:text-midnight-300 outline-none transition focus:border-coral focus:ring-2 focus:ring-coral/20;
+  }
+
+  .label-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-coral;
+  }
+
+  .shimmer-skeleton {
+    @apply animate-shimmer bg-[length:200%_100%] bg-gradient-to-r from-midnight-50 via-white to-midnight-50;
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+}
